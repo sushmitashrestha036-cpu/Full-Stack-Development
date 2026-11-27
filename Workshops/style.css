@@ -1,0 +1,310 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+/* =========================
+   COLOR PALETTE
+========================= */
+:root{
+    --primary:#8EC5FC;
+    --secondary:#BEE3FF;
+    --light-blue:#EAF6FF;
+    --background:#F8FCFF;
+    --card-1:#F6FBFF;
+    --card-2:#EDF7FF;
+    --card-3:#E7F4FF;
+    --text:#2C3E50;
+    --white:#FFFFFF;
+    --shadow:0 6px 15px rgba(142,197,252,0.15);
+}
+
+/* =========================
+   BODY
+========================= */
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--background);
+    color:var(--text);
+    line-height:1.7;
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+    background:linear-gradient(135deg,#8EC5FC,#BEE3FF);
+    text-align:center;
+    padding:60px 20px;
+}
+
+header h1{
+    font-size:3rem;
+    margin-bottom:10px;
+    color:#1d3557;
+}
+
+header p{
+    font-size:1.1rem;
+    color:#3f5873;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+nav{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:25px;
+    padding:18px;
+    background:#DDF0FF;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+nav a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:600;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#5A9EF8;
+}
+
+/* =========================
+   MAIN GRID LAYOUT
+========================= */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:30px auto;
+
+    display:grid;
+    grid-template-columns:3fr 1fr;
+    gap:25px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.main-content{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+section,
+aside{
+    background:var(--white);
+    padding:25px;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+}
+
+section h2,
+aside h2{
+    margin-bottom:15px;
+    color:#2d5d8f;
+}
+
+/* =========================
+   CARDS
+========================= */
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-top:20px;
+}
+
+.card{
+    flex:1;
+    min-width:220px;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.card:nth-child(1){
+    background:var(--card-1);
+}
+
+.card:nth-child(2){
+    background:var(--card-2);
+}
+
+.card:nth-child(3){
+    background:var(--card-3);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    color:#2d5d8f;
+    margin-bottom:10px;
+}
+
+/* =========================
+   IMAGE
+========================= */
+figure{
+    margin:20px 0;
+}
+
+figure img{
+    width:100%;
+    border-radius:15px;
+}
+
+figcaption{
+    text-align:center;
+    margin-top:10px;
+    color:#667;
+    font-size:0.9rem;
+}
+
+/* =========================
+   LISTS
+========================= */
+ul{
+    padding-left:20px;
+}
+
+li{
+    margin-bottom:10px;
+}
+
+/* =========================
+   LINKS
+========================= */
+a{
+    color:#4a90e2;
+}
+
+a:hover{
+    color:#2563eb;
+}
+
+/* =========================
+   VIDEO & AUDIO
+========================= */
+video,
+audio{
+    width:100%;
+    margin-top:15px;
+    border-radius:10px;
+}
+
+/* =========================
+   ASIDE
+========================= */
+aside{
+    background:linear-gradient(
+        180deg,
+        #ffffff,
+        #f4faff
+    );
+}
+
+aside ul{
+    margin-top:15px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+    background:#BEE3FF;
+    text-align:center;
+    padding:25px;
+    margin-top:30px;
+    color:var(--text);
+    font-weight:500;
+}
+
+/* =========================
+   BUTTONS (OPTIONAL)
+========================= */
+.btn{
+    display:inline-block;
+    background:#8EC5FC;
+    color:white;
+    text-decoration:none;
+    padding:12px 24px;
+    border-radius:30px;
+    margin-top:15px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#6baef5;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+@media (max-width:768px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .cards{
+        flex-direction:column;
+    }
+
+    header h1{
+        font-size:2.2rem;
+    }
+}
+iframe{
+    width:100%;
+    height:450px;
+    border:none;
+    border-radius:15px;
+    margin-top:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+@media (max-width:480px){
+
+    header{
+        padding:40px 15px;
+    }
+
+    header h1{
+        font-size:1.8rem;
+    }
+
+    section,
+    aside{
+        padding:18px;
+    }
+
+    .container{
+        width:95%;
+    }
+}
