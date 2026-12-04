@@ -86,10 +86,10 @@ nav a:hover{
     width:90%;
     max-width:1200px;
     margin:30px auto;
-
     display:grid;
     grid-template-columns:3fr 1fr;
     gap:25px;
+    align-items:start;
 }
 
 /* =========================
@@ -160,8 +160,16 @@ aside h2{
 }
 
 /* =========================
-   IMAGE
+   IMAGES
 ========================= */
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
 figure{
     margin:20px 0;
 }
@@ -211,7 +219,7 @@ audio{
 }
 
 /* =========================
-   ASIDE
+   SIDEBAR
 ========================= */
 aside{
     background:linear-gradient(
@@ -219,10 +227,36 @@ aside{
         #ffffff,
         #f4faff
     );
+    position:sticky;
+    top:100px;
+    height:fit-content;
 }
 
 aside ul{
     margin-top:15px;
+}
+
+/* =========================
+   LIBRARY / GUIDE / SUPPORT
+========================= */
+#library,
+#study-guide,
+#support{
+    background:#ffffff;
+}
+
+#library h2,
+#study-guide h2,
+#support h2{
+    color:#2d5d8f;
+    margin-bottom:15px;
+}
+
+#library p,
+#study-guide p,
+#support p{
+    color:#555;
+    line-height:1.8;
 }
 
 /* =========================
@@ -238,7 +272,7 @@ footer{
 }
 
 /* =========================
-   BUTTONS (OPTIONAL)
+   BUTTONS
 ========================= */
 .btn{
     display:inline-block;
@@ -256,7 +290,19 @@ footer{
 }
 
 /* =========================
-   RESPONSIVE TABLET
+   IFRAME
+========================= */
+iframe{
+    width:100%;
+    height:450px;
+    border:none;
+    border-radius:15px;
+    margin-top:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   TABLET
 ========================= */
 @media (max-width:768px){
 
@@ -273,21 +319,17 @@ footer{
         flex-direction:column;
     }
 
+    aside{
+        position:static;
+    }
+
     header h1{
         font-size:2.2rem;
     }
 }
-iframe{
-    width:100%;
-    height:450px;
-    border:none;
-    border-radius:15px;
-    margin-top:15px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.1);
-}
 
 /* =========================
-   RESPONSIVE MOBILE
+   MOBILE
 ========================= */
 @media (max-width:480px){
 
