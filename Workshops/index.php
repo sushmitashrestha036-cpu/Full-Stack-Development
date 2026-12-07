@@ -43,20 +43,11 @@ $featuredCourses = [
 ];
 
 $beginnerCourses =
-getCoursesByLevel(
-    $featuredCourses,
-    "Beginner"
-);
+getCoursesByLevel($featuredCourses,"Beginner");
 
-$courseSummaries =
-getCourseSummaries(
-    $featuredCourses
-);
+$courseSummaries =getCourseSummaries($featuredCourses);
 
-$totalWeeks =
-getTotalWeeks(
-    $featuredCourses
-);
+$totalWeeks =getTotalWeeks($featuredCourses);
 
 ?>
 
@@ -72,8 +63,7 @@ getTotalWeeks(
 
 <title>LearnHub</title>
 
-<link rel="stylesheet"
-      href="style.css">
+<link rel="stylesheet"href="style.css">
 
 </head>
 
@@ -116,30 +106,17 @@ getTotalWeeks(
     <img src="<?= $course['image']; ?>"
          alt="<?= $course['alt']; ?>">
 
-    <h3>
-        <?= $course['title']; ?>
-    </h3>
+    <h3><?= $course['title']; ?></h3>
 
-    <p>
-        <?= $course['description']; ?>
-    </p>
+    <p><?= $course['description']; ?></p>
 
-    <p>
-        Level:
-        <?= $course['category']['Level']; ?>
-    </p>
+    <p>Level:<?= $course['category']['Level']; ?></p>
 
-    <p>
-        Duration:
-        <?= formatDuration(
-            $course['category']['Length']
-        ); ?>
-    </p>
+    <p>Duration:<?= formatDuration($course['category']['Length']); ?></p>
 
 </div>
 
 <?php endforeach; ?>
-
 </div>
 
 </section>
@@ -157,13 +134,9 @@ getTotalWeeks(
     <img src="<?= $course['image']; ?>"
          alt="<?= $course['alt']; ?>">
 
-    <h3>
-        <?= $course['title']; ?>
-    </h3>
+    <h3><?= $course['title']; ?></h3>
 
-    <p>
-        <?= $course['description']; ?>
-    </p>
+    <p><?= $course['description']; ?></p>
 
 </div>
 
@@ -181,9 +154,7 @@ getTotalWeeks(
 
 <?php foreach($courseSummaries as $summary): ?>
 
-<li>
-    <?= $summary; ?>
-</li>
+<li><?= $summary; ?></li>
 
 <?php endforeach; ?>
 
@@ -195,11 +166,7 @@ getTotalWeeks(
 
 <h2>Total Study Time</h2>
 
-<p>
-    Total Study Time:
-    <?= $totalWeeks; ?>
-    weeks
-</p>
+<p>Total Study Time:<?= $totalWeeks; ?>weeks</p>
 
 </section>
 
@@ -226,8 +193,7 @@ getTotalWeeks(
 <video controls>
 
 <source
-src="media/html_tutorial.mp4"
-type="video/mp4">
+src="media/html_tutorial.mp4"type="video/mp4">
 
 </video>
 
@@ -236,8 +202,7 @@ type="video/mp4">
 <audio controls>
 
 <source
-src="media/html_tutorial.mp3"
-type="audio/mpeg">
+src="media/html_tutorial.mp3"type="audio/mpeg">
 
 </audio>
 
@@ -247,10 +212,8 @@ type="audio/mpeg">
 
 <h2> Library</h2>
 
-<p>
-Access coding references,
-ebooks and tutorials.
-</p>
+<p>Access coding references,
+ebooks and tutorials.</p>
 
 </section>
 
@@ -258,10 +221,7 @@ ebooks and tutorials.
 
 <h2>Study Guide</h2>
 
-<p>
-Follow tutorials and
-practice coding exercises.
-</p>
+<p>Follow tutorials and practice coding exercises.</p>
 
 </section>
 
@@ -269,9 +229,7 @@ practice coding exercises.
 
 <h2> Support Center</h2>
 
-<p>
-Contact instructors and get help.
-</p>
+<p>Contact instructors and get help.</p>
 
 </section>
 
@@ -281,35 +239,19 @@ Contact instructors and get help.
 
 <h2>Announcements</h2>
 
-<p>
-New courses are now available.
-</p>
+<p>New courses are now available.</p>
 
-<p>
-JavaScript workshop registration open.
-</p>
+<p>JavaScript workshop registration open.</p>
 
 <h2>Quick Links</h2>
 
 <ul>
 
-<li>
-<a href="#library">
-Library
-</a>
-</li>
+<li><a href="#library">Library</a></li>
 
-<li>
-<a href="#study-guide">
-Study Guide
-</a>
-</li>
+<li><a href="#study-guide">Study Guide</a></li>
 
-<li>
-<a href="#support">
-Support Center
-</a>
-</li>
+<li><a href="#support">Support Center</a></li>
 
 </ul>
 
@@ -319,14 +261,9 @@ Support Center
 
 <footer id="contact">
 
-<p>
-Contact:
-+977 9841472073
-</p>
+<p>Contact:+977 9841472073</p>
 
-<p>
-&copy; 2026 LearnHub
-</p>
+<p>&copy; 2026 LearnHub</p>
 
 </footer>
 

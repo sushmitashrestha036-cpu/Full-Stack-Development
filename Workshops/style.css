@@ -6,9 +6,7 @@
     scroll-behavior:smooth;
 }
 
-/* =========================
-   COLOR PALETTE
-========================= */
+/*COLOR PALETTE */
 :root{
     --primary:#8EC5FC;
     --secondary:#BEE3FF;
@@ -22,9 +20,7 @@
     --shadow:0 6px 15px rgba(142,197,252,0.15);
 }
 
-/* =========================
-   BODY
-========================= */
+/*BODY*/
 body{
     font-family:'Poppins',sans-serif;
     background:var(--background);
@@ -32,9 +28,7 @@ body{
     line-height:1.7;
 }
 
-/* =========================
-   HEADER
-========================= */
+/*HEADER*/
 header{
     background:linear-gradient(135deg,#8EC5FC,#BEE3FF);
     text-align:center;
@@ -52,9 +46,7 @@ header p{
     color:#3f5873;
 }
 
-/* =========================
-   NAVIGATION
-========================= */
+/*NAVIGATION*/
 nav{
     display:flex;
     justify-content:center;
@@ -79,9 +71,7 @@ nav a:hover{
     color:#5A9EF8;
 }
 
-/* =========================
-   MAIN GRID LAYOUT
-========================= */
+/*MAIN GRID LAYOUT*/
 .container{
     width:90%;
     max-width:1200px;
@@ -92,18 +82,14 @@ nav a:hover{
     align-items:start;
 }
 
-/* =========================
-   MAIN CONTENT
-========================= */
+/*MAIN CONTENT*/
 .main-content{
     display:flex;
     flex-direction:column;
     gap:25px;
 }
 
-/* =========================
-   SECTIONS
-========================= */
+/*SECTION*/
 section,
 aside{
     background:var(--white);
@@ -118,9 +104,7 @@ aside h2{
     color:#2d5d8f;
 }
 
-/* =========================
-   CARDS
-========================= */
+/*CARDS*/
 .cards{
     display:flex;
     flex-wrap:wrap;
@@ -159,9 +143,7 @@ aside h2{
     margin-bottom:10px;
 }
 
-/* =========================
-   IMAGES
-========================= */
+/*IMAGES*/
 .card img{
     width:100%;
     height:200px;
@@ -186,9 +168,7 @@ figcaption{
     font-size:0.9rem;
 }
 
-/* =========================
-   LISTS
-========================= */
+/*LISTS*/
 ul{
     padding-left:20px;
 }
@@ -197,9 +177,7 @@ li{
     margin-bottom:10px;
 }
 
-/* =========================
-   LINKS
-========================= */
+/*LINKS*/
 a{
     color:#4a90e2;
 }
@@ -208,9 +186,7 @@ a:hover{
     color:#2563eb;
 }
 
-/* =========================
-   VIDEO & AUDIO
-========================= */
+/*VIDEO & AUDIO*/
 video,
 audio{
     width:100%;
@@ -218,9 +194,7 @@ audio{
     border-radius:10px;
 }
 
-/* =========================
-   SIDEBAR
-========================= */
+/*SIDEBAR*/
 aside{
     background:linear-gradient(
         180deg,
@@ -236,9 +210,7 @@ aside ul{
     margin-top:15px;
 }
 
-/* =========================
-   LIBRARY / GUIDE / SUPPORT
-========================= */
+/*LIBRARY / GUIDE / SUPPORT*/
 #library,
 #study-guide,
 #support{
@@ -259,9 +231,7 @@ aside ul{
     line-height:1.8;
 }
 
-/* =========================
-   FOOTER
-========================= */
+/*FOOTER*/
 footer{
     background:#BEE3FF;
     text-align:center;
@@ -271,9 +241,7 @@ footer{
     font-weight:500;
 }
 
-/* =========================
-   BUTTONS
-========================= */
+/*BUTTONS*/
 .btn{
     display:inline-block;
     background:#8EC5FC;
@@ -289,21 +257,8 @@ footer{
     background:#6baef5;
 }
 
-/* =========================
-   IFRAME
-========================= */
-iframe{
-    width:100%;
-    height:450px;
-    border:none;
-    border-radius:15px;
-    margin-top:15px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.1);
-}
 
-/* =========================
-   TABLET
-========================= */
+/*TABLET*/
 @media (max-width:768px){
 
     .container{
@@ -328,9 +283,7 @@ iframe{
     }
 }
 
-/* =========================
-   MOBILE
-========================= */
+/*MOBILE*/
 @media (max-width:480px){
 
     header{
