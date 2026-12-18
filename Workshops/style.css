@@ -303,3 +303,466 @@ footer{
         width:95%;
     }
 }
+/* ==============================
+   ADD COURSE PAGE
+============================== */
+
+/* Center Add Course form */
+body.add-page .container {
+    display: block;
+    width: 90%;
+    max-width: 650px;
+    margin: 40px auto;
+}
+
+/* White form container */
+body.add-page .main-content {
+    display: block;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(142,197,252,0.15);
+}
+
+/* Form layout */
+body.add-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Labels */
+body.add-page form label {
+    font-weight: 600;
+    color: #2C3E50;
+    margin-top: 8px;
+}
+
+/* Input fields */
+body.add-page form input,
+body.add-page form textarea,
+body.add-page form select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #BEE3FF;
+    border-radius: 12px;
+    background: #F8FCFF;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    color: #2C3E50;
+    transition: 0.3s;
+}
+
+/* Focus effect */
+body.add-page form input:focus,
+body.add-page form textarea:focus,
+body.add-page form select:focus {
+    outline: none;
+    border-color: #8EC5FC;
+    box-shadow: 0 0 0 3px rgba(142,197,252,0.2);
+}
+
+/* Description */
+body.add-page form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Add Course Button */
+body.add-page form button {
+    background: #8EC5FC;
+    color: #1d3557;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+body.add-page form button:hover {
+    background: #6BAEF5;
+    transform: translateY(-2px);
+}
+
+/* Error messages */
+body.add-page .errors {
+    background: #FFF0F0;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+    padding: 15px 20px 15px 40px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+/* Cancel link */
+body.add-page form a {
+    display: block;
+    text-align: center;
+    color: #4a90e2;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+body.add-page form a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==============================
+   EDIT COURSE PAGE
+============================== */
+
+/* Center Edit Course form */
+body.edit-page > main {
+    width: 90%;
+    max-width: 650px;
+    margin: 40px auto;
+}
+
+/* White form container */
+body.edit-page > main > section {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(142,197,252,0.15);
+}
+
+/* Heading */
+body.edit-page main h2 {
+    text-align: center;
+    color: #2d5d8f;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+/* Form layout */
+body.edit-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Labels */
+body.edit-page form label {
+    color: #2C3E50;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* Input fields */
+body.edit-page form input,
+body.edit-page form textarea,
+body.edit-page form select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #BEE3FF;
+    border-radius: 12px;
+    background: #F8FCFF;
+    color: #2C3E50;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+/* Focus effect */
+body.edit-page form input:focus,
+body.edit-page form textarea:focus,
+body.edit-page form select:focus {
+    outline: none;
+    border-color: #8EC5FC;
+    box-shadow: 0 0 0 3px rgba(142,197,252,0.2);
+}
+
+/* Description */
+body.edit-page form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Update Course Button */
+body.edit-page form button {
+    background: #8EC5FC;
+    color: #1d3557;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+body.edit-page form button:hover {
+    background: #6BAEF5;
+    transform: translateY(-2px);
+}
+
+/* Cancel link */
+body.edit-page form a {
+    display: block;
+    text-align: center;
+    color: #4a90e2;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+body.edit-page form a:hover {
+    text-decoration: underline;
+}
+
+/* Error messages */
+body.edit-page .errors {
+    background: #FFF0F0;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+    padding: 15px 20px 15px 40px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   DELETE COURSE PAGE
+============================== */
+
+.delete-container {
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto;
+}
+
+.delete-section {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.delete-section h2 {
+    color: #2d5d8f;
+    margin-bottom: 20px;
+}
+
+.delete-section p {
+    margin-bottom: 20px;
+}
+
+.delete-section form {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Delete Button */
+.delete-btn {
+    background: #e57373;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.delete-btn:hover {
+    background: #d9534f;
+}
+
+/* Cancel Button */
+.cancel-btn {
+    display: inline-block;
+    background: #BEE3FF;
+    color: #2C3E50;
+    padding: 12px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.cancel-btn:hover {
+    background: #8EC5FC;
+}
+
+/* Image Preview */
+.course-preview {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 15px auto;
+    box-shadow: 0 4px 12px rgba(142,197,252,0.15);
+}
+
+/* Upload Hint */
+.upload-hint {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    body.add-page .container,
+    body.edit-page > main,
+    .delete-container {
+        width: 95%;
+        margin: 25px auto;
+    }
+
+    body.add-page .main-content,
+    body.edit-page > main > section,
+    .delete-section {
+        padding: 22px;
+    }
+
+    body.edit-page main h2 {
+        font-size: 22px;
+    }
+}
+/* COURSE IMAGE UPLOAD */
+
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    background: #F8FCFF;
+    border: 1px solid #BEE3FF;
+    border-radius: 12px;
+    color: #2C3E50;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+}
+
+input[type="file"]:hover {
+    border-color: #8EC5FC;
+}
+
+input[type="file"]:focus {
+    outline: 2px solid #8EC5FC;
+}
+
+input[type="file"]::file-selector-button {
+    background: #BEE3FF;
+    color: #2C3E50;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: #8EC5FC;
+}
+/* COMPACT SEARCH AND FILTER */
+
+.course-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+.course-tools form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.course-tools input,
+.course-tools select {
+    padding: 8px 10px;
+    border: 1px solid #BEE3FF;
+    border-radius: 8px;
+    background: #F8FCFF;
+    color: #2C3E50;
+    font-size: 13px;
+    width: 140px;
+}
+
+.course-tools button,
+.reset-btn {
+    background: #BEE3FF;
+    color: #2C3E50;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.course-tools button:hover,
+.reset-btn:hover {
+    background: #8EC5FC;
+}
+
+@media (max-width: 480px) {
+    .course-tools form {
+        width: 100%;
+    }
+
+    .course-tools input,
+    .course-tools select {
+        width: 100%;
+    }
+}
+/*COURSE PAGINATION ONLY*/
+
+#courses .pagination {
+    position: static;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    background: transparent;
+    padding: 15px 0 0;
+    margin-top: 20px;
+    box-shadow: none;
+}
+
+#courses .pagination a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 36px;
+    height: 36px;
+    padding: 6px 10px;
+
+    background: #EAF6FF;
+    color: #2C3E50;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#courses .pagination a:hover {
+    background: #BEE3FF;
+}
+
+#courses .pagination a.active {
+    background: #8EC5FC;
+    color: #1d3557;
+}

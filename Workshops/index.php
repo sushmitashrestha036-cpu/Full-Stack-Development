@@ -1,53 +1,103 @@
 <?php
 
-require_once 'functions.php';
+require __DIR__ . '/connect.php';
 
-$featuredCourses = [
+// Get search, filter, and page values
+$search = trim($_GET['q'] ?? '');
+$filter = trim($_GET['filter'] ?? '');
+$page = max(1, (int) ($_GET['page'] ?? 1));
 
-    [
-        "title" => "HTML & CSS",
-        "description" => "Learn the basics of web development.",
-        "image" => "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=600",
-        "alt" => "HTML and CSS coding",
+// Number of courses per page
+$perPage = 10;
 
-        "category" => [
-            "Level" => "Beginner",
-            "Length" => 6
-        ]
-    ],
+// Conditions and parameters
+$where = [];
+$params = [];
 
-    [
-        "title" => "JavaScript",
-        "description" => "Build interactive websites and projects.",
-        "image" =>  "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600",
-        "alt" => "JavaScript programming",
+// Search by course name
+if ($search !== '') {
 
-        "category" => [
-            "Level" => "Beginner",
-            "Length" => 7
-        ]
-    ],
+    $where[] = 'c.CourseName LIKE :search';
 
-    [
-        "title" => "Python",
-        "description" => "Start coding with Python programming.",
-        "image" =>  "https://wallpaperbat.com/img/9676961-a-scrennshot-of-a-script-in-python.png",
-        "alt" => "Python programming",
+    $params['search'] = '%' . $search . '%';
+}
 
-        "category" => [
-            "Level" => "Intermediate",
-            "Length" => 8
-        ]
-    ]
+// Filter by course level
+if ($filter !== '') {
 
-];
+    $where[] = 'c.Level = :filter';
 
-$beginnerCourses =
-getCoursesByLevel($featuredCourses,"Beginner");
+    $params['filter'] = $filter;
+}
 
-$courseSummaries =getCourseSummaries($featuredCourses);
+// Combine conditions
+$whereSql = $where
+    ? ' WHERE ' . implode(' AND ', $where)
+    : '';
 
-$totalWeeks =getTotalWeeks($featuredCourses);
+// Course table
+$fromSql = ' FROM Course c';
+
+// Count matching courses
+$count = $pdo->prepare(
+    'SELECT COUNT(*)' . $fromSql . $whereSql
+);
+
+$count->execute($params);
+
+$totalRecords = (int) $count->fetchColumn();
+
+// Calculate pages
+$totalPages = max(
+    1,
+    (int) ceil($totalRecords / $perPage)
+);
+
+// Keep page within valid range
+$page = min($page, $totalPages);
+
+// Calculate starting position
+$offset = ($page - 1) * $perPage;
+
+// Get courses for the current page
+$sql = 'SELECT
+            c.CourseID,
+            c.CourseName,
+            c.Description,
+            c.Level,
+            c.MainImage,
+            c.DurationWeeks'
+     . $fromSql
+     . $whereSql
+     . ' ORDER BY c.CourseID DESC
+         LIMIT :limit OFFSET :offset';
+
+$stmt = $pdo->prepare($sql);
+
+// Bind search and filter parameters
+foreach ($params as $key => $value) {
+
+    $stmt->bindValue(':' . $key, $value);
+}
+
+// Bind pagination parameters
+$stmt->bindValue(
+    ':limit',
+    $perPage,
+    PDO::PARAM_INT
+);
+
+$stmt->bindValue(
+    ':offset',
+    $offset,
+    PDO::PARAM_INT
+);
+
+// Execute query
+$stmt->execute();
+
+// Fetch matching courses
+$rows = $stmt->fetchAll();
 
 ?>
 
@@ -56,14 +106,15 @@ $totalWeeks =getTotalWeeks($featuredCourses);
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<title>LearnHub</title>
+    <title>LearnHub</title>
 
-<link rel="stylesheet"href="style.css">
+    <link rel="stylesheet"
+          href="style.css">
 
 </head>
 
@@ -87,6 +138,9 @@ $totalWeeks =getTotalWeeks($featuredCourses);
 
     <a href="#contact">Contact</a>
 
+    <a href="add.php">Add Course</a>
+
+
 </nav>
 
 <main class="container">
@@ -96,80 +150,136 @@ $totalWeeks =getTotalWeeks($featuredCourses);
 <section id="courses">
 
 <h2>Featured Courses</h2>
+<div class="course-tools">
+
+    <form method="get" action="index.php">
+
+        <input
+            type="search"
+            name="q"
+            placeholder="Search courses"
+            value="<?= htmlspecialchars($search) ?>">
+
+        <select name="filter">
+            <option value="">All Levels</option>
+
+            <option value="Beginner"
+                <?= $filter === 'Beginner' ? 'selected' : '' ?>>
+                Beginner
+            </option>
+
+            <option value="Intermediate"
+                <?= $filter === 'Intermediate' ? 'selected' : '' ?>>
+                Intermediate
+            </option>
+
+            <option value="Advanced"
+                <?= $filter === 'Advanced' ? 'selected' : '' ?>>
+                Advanced
+            </option>
+        </select>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <a href="index.php" class="reset-btn">Reset</a>
+
+</div>
 
 <div class="cards">
 
-<?php foreach($featuredCourses as $course): ?>
+<?php if(!$rows): ?>
 
-<div class="card">
+    <p>No records found.</p>
 
-    <img src="<?= $course['image']; ?>"
-         alt="<?= $course['alt']; ?>">
+<?php endif; ?>
 
-    <h3><?= $course['title']; ?></h3>
+<?php foreach($rows as $course): ?>
+   <div class="card">
 
-    <p><?= $course['description']; ?></p>
+    <?php if(!empty($course['MainImage'])): ?>
 
-    <p>Level:<?= $course['category']['Level']; ?></p>
+        <img
+        src="uploads/<?= rawurlencode($course['MainImage']) ?>"
+        alt="Course Image">
 
-    <p>Duration:<?= formatDuration($course['category']['Length']); ?></p>
+    <?php endif; ?>
+
+    <h3>
+        <?= htmlspecialchars($course['CourseName']) ?>
+    </h3>
+
+    <p>
+        <?= htmlspecialchars($course['Description']) ?>
+    </p>
+
+    <p>
+        Level:
+        <?= htmlspecialchars($course['Level']) ?>
+    </p>
+
+    <p>
+        Duration:
+        <?= htmlspecialchars($course['DurationWeeks']) ?>
+        weeks
+    </p>
+
+    <p>
+
+        <a href="edit.php?id=<?= (int)$course['CourseID'] ?>">
+            Edit
+        </a>
+
+        <a href="delete.php?id=<?= (int)$course['CourseID'] ?>">
+            Delete
+        </a>
+
+    </p>
 
 </div>
 
 <?php endforeach; ?>
-</div>
 
-</section>
-
-<section>
-
-<h2>Beginner Courses</h2>
-
-<div class="cards">
-
-<?php foreach($beginnerCourses as $course): ?>
-
-<div class="card">
-
-    <img src="<?= $course['image']; ?>"
-         alt="<?= $course['alt']; ?>">
-
-    <h3><?= $course['title']; ?></h3>
-
-    <p><?= $course['description']; ?></p>
 
 </div>
 
-<?php endforeach; ?>
+<?php if ($totalPages > 1): ?>
 
-</div>
+    <nav class="pagination" aria-label="Course pages">
+
+        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+
+            <?php
+                $linkParams = ['page' => $i];
+
+                if ($search !== '') {
+                    $linkParams['q'] = $search;
+                }
+
+                if ($filter !== '') {
+                    $linkParams['filter'] = $filter;
+                }
+
+                $url = 'index.php?' . http_build_query($linkParams);
+            ?>
+
+            <a
+                href="<?= htmlspecialchars($url) ?>#courses"
+                class="<?= $i === $page ? 'active' : '' ?>"
+                <?= $i === $page ? 'aria-current="page"' : '' ?>>
+
+                <?= $i ?>
+
+            </a>
+
+        <?php endfor; ?>
+
+    </nav>
+
+<?php endif; ?>
 
 </section>
-
-<section>
-
-<h2>Course At A Glance</h2>
-
-<ul>
-
-<?php foreach($courseSummaries as $summary): ?>
-
-<li><?= $summary; ?></li>
-
-<?php endforeach; ?>
-
-</ul>
-
-</section>
-
-<section>
-
-<h2>Total Study Time</h2>
-
-<p>Total Study Time:<?= $totalWeeks; ?>weeks</p>
-
-</section>
-
 <section id="resources">
 
 <h2>Learning Resources</h2>
@@ -193,7 +303,8 @@ $totalWeeks =getTotalWeeks($featuredCourses);
 <video controls>
 
 <source
-src="media/html_tutorial.mp4"type="video/mp4">
+src="media/html_tutorial.mp4"
+type="video/mp4">
 
 </video>
 
@@ -202,7 +313,8 @@ src="media/html_tutorial.mp4"type="video/mp4">
 <audio controls>
 
 <source
-src="media/html_tutorial.mp3"type="audio/mpeg">
+src="media/html_tutorial.mp3"
+type="audio/mpeg">
 
 </audio>
 
@@ -210,10 +322,12 @@ src="media/html_tutorial.mp3"type="audio/mpeg">
 
 <section id="library">
 
-<h2> Library</h2>
+<h2>Library</h2>
 
-<p>Access coding references,
-ebooks and tutorials.</p>
+<p>
+Access coding references,
+ebooks and tutorials.
+</p>
 
 </section>
 
@@ -221,15 +335,20 @@ ebooks and tutorials.</p>
 
 <h2>Study Guide</h2>
 
-<p>Follow tutorials and practice coding exercises.</p>
+<p>
+Follow tutorials and
+practice coding exercises.
+</p>
 
 </section>
 
 <section id="support">
 
-<h2> Support Center</h2>
+<h2>Support Center</h2>
 
-<p>Contact instructors and get help.</p>
+<p>
+Contact instructors and get help.
+</p>
 
 </section>
 
@@ -239,19 +358,35 @@ ebooks and tutorials.</p>
 
 <h2>Announcements</h2>
 
-<p>New courses are now available.</p>
+<p>
+New courses are now available.
+</p>
 
-<p>JavaScript workshop registration open.</p>
+<p>
+JavaScript workshop registration open.
+</p>
 
 <h2>Quick Links</h2>
 
 <ul>
 
-<li><a href="#library">Library</a></li>
+<li>
+<a href="#library">
+Library
+</a>
+</li>
 
-<li><a href="#study-guide">Study Guide</a></li>
+<li>
+<a href="#study-guide">
+Study Guide
+</a>
+</li>
 
-<li><a href="#support">Support Center</a></li>
+<li>
+<a href="#support">
+Support Center
+</a>
+</li>
 
 </ul>
 
@@ -261,9 +396,14 @@ ebooks and tutorials.</p>
 
 <footer id="contact">
 
-<p>Contact:+977 9841472073</p>
+<p>
+Contact:
++977 9841472073
+</p>
 
-<p>&copy; 2026 LearnHub</p>
+<p>
+&copy; 2026 LearnHub
+</p>
 
 </footer>
 
